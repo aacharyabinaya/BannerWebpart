@@ -9,8 +9,9 @@ import {
 import { BaseClientSideWebPart } from '@microsoft/sp-webpart-base';
 import { SPHttpClient, SPHttpClientResponse } from '@microsoft/sp-http';
 
-import { IBannerProps } from './components/IBannerProps';
 import Banner from './components/Banner';
+import { IBannerProps } from './components/IBannerProps';
+import { PropertyPaneImageUploadControl } from './controls/PropertyPaneImageUpload';
 
 export interface IBannerWebPartProps {
   welcomeMessage: string;
@@ -60,18 +61,19 @@ export default class BannerWebPart extends BaseClientSideWebPart<IBannerWebPartP
       userName: this._currentUser,
       imageUrl: this.properties.imageUrl || '',
       imageHeight: this.properties.imageHeight || 300,
-      imageWidth: this.properties.imageWidth || 100,
-      onImageUpload: this._handleImageUpload.bind(this)
+      imageWidth: this.properties.imageWidth || 100
     };
 
     const element = React.createElement(Banner, bannerProps);
+
     ReactDom.render(element, this.domElement);
   }
 
-  private _handleImageUpload(imageUrl: string): void {
+  private _onImageUpload = (imageUrl: string): void => {
     this.properties.imageUrl = imageUrl;
     this.render();
-  }
+    this.context.propertyPane.refresh();
+  };
 
   protected onDispose(): void {
     ReactDom.unmountComponentAtNode(this.domElement);
@@ -96,10 +98,12 @@ export default class BannerWebPart extends BaseClientSideWebPart<IBannerWebPartP
                   label: 'Welcome Message',
                   placeholder: 'Enter welcome message'
                 }),
-                PropertyPaneTextField('imageUrl', {
-                  label: 'Image URL',
-                  placeholder: 'Enter image URL or upload via the banner'
-                }),
+                PropertyPaneImageUploadControl('imageUrl', {
+                  label: 'Banner Image',
+                  imageUrl: this.properties.imageUrl,
+                  onImageUpload: this._onImageUpload.bind(this),
+                  
+                },"key"),
                 PropertyPaneSlider('imageHeight', {
                   label: 'Image Height (px)',
                   min: 100,

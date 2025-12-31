@@ -9,5 +9,4 @@ export interface IBannerProps {
   imageUrl: string;
   imageHeight: number;
   imageWidth: number;
-  onImageUpload: (imageUrl: string) => void;
 }
