@@ -2,22 +2,24 @@
 
 .banner {
   background-color: $ms-color-white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  box-shadow: none;
   overflow: hidden;
-  margin: 20px auto;
+  margin: 0;
   max-width: 100%;
+  width: 100%;
 
   .container {
     position: relative;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 0;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 300px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto;
+    margin: 0;
+    width: 100%;
     
     .bannerImage {
       position: absolute;
@@ -41,7 +43,7 @@
       min-height: 100%;
       
       .textContent {
-        //background: rgba(0, 0, 0, 0.5);
+       // background: rgba(0, 0, 0, 0.5);
         padding: 12px 20px;
         border-radius: 4px;
         margin-bottom: 15px;
